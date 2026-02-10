@@ -7,6 +7,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 //import org.springframework.web.bind.annotation.PostMapping;
 //import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestBody;
 
 import com.diviso.customer.entity.Customer;
 import com.diviso.customer.repository.CustomerRepository;
@@ -27,10 +29,15 @@ private CustomerRepository customerRepository;
     }
 
 
-    public Optional<Customer> getById(Long id){
+    public Customer getCustomerById( Long id){
         return customerRepository.findById(id);
     }
 
+
+    public Customer updateCustomer( long id,  Customer customer ){
+        customer.setId(id);
+        return customerRepository.save(customer);
+    }
 
     public List<Customer> showAll(){
         return customerRepository.findAll();
